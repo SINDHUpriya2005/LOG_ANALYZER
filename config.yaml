@@ -1,0 +1,21 @@
+# config.yaml — Log Analyzer & Self-Healing Pipeline
+# All values can be overridden with environment variables (see config.py).
+
+# ── Paths ──────────────────────────────────────────────────────────────────
+log_path: "/var/log/myapp/server.log"        # file to watch
+fix_script_path: "/tmp/healer/fix.sh"        # where generated scripts land
+
+# ── Local LLM (Ollama) ─────────────────────────────────────────────────────
+ollama_url: "http://localhost:11434"
+model: "qwen2.5-coder:7b"                    # or llama3:8b, mistral:7b …
+temperature: 0.1                             # keep low for deterministic fixes
+max_tokens: 1024
+
+# ── Behaviour ──────────────────────────────────────────────────────────────
+auto_heal: false         # DANGER: set true only in a trusted environment
+cooldown_seconds: 60     # minimum gap between LLM calls (avoids thrash)
+fix_timeout_seconds: 30  # bash script execution timeout
+
+# ── Optional alerting ──────────────────────────────────────────────────────
+slack_webhook: ""        # paste your Slack incoming webhook URL here
+email_to: ""             # recipient for email alerts (requires SMTP config)
