@@ -2,10 +2,6 @@
 
 > Live demo: https://sindhupriya2005.github.io/LOG_ANALYZER/#setup
 
-# ⚙ LOG_ANALYZER — Local-First Self-Healing Log Pipeline
-
-> **Live Demo →** https://YOUR_USERNAME.github.io/LOG_ANALYZER/
-
 Zero cloud. Zero API keys. Zero data leaving your machine.  
 Watches server logs in real-time, calls a **local LLM via Ollama**, diagnoses the root cause, writes an idempotent bash fix, and optionally restarts your service — all on your hardware.
 
